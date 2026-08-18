@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Legitimate Store Purchase",
+    "description": "Standard retail purchase with normal PCA feature attributes.",
+    "raw_amount": 45.5,
+    "raw_time": 34200,
+    "V1": -0.42,
+    "V2": 0.18,
+    "V3": 1.12,
+    "V4": -0.48,
+    "V10": 0.12,
+    "V12": 0.31,
+    "V14": 0.25,
+    "V17": -0.14
+  },
+  {
+    "title": "Borderline High Amount",
+    "description": "Elevated transaction amount requiring secondary risk verification.",
+    "raw_amount": 890.0,
+    "raw_time": 72000,
+    "V1": -1.24,
+    "V2": 1.75,
+    "V3": -0.88,
+    "V4": 1.42,
+    "V10": -0.79,
+    "V12": -1.15,
+    "V14": -0.92,
+    "V17": -0.45
+  },
+  {
+    "title": "Suspicious Late-Night Transfer",
+    "description": "High-risk signal across principal components V14, V12, and V10.",
+    "raw_amount": 2450.0,
+    "raw_time": 14400,
+    "V1": -3.85,
+    "V2": 3.22,
+    "V3": -4.51,
+    "V4": 4.12,
+    "V10": -4.82,
+    "V12": -5.24,
+    "V14": -6.12,
+    "V17": -5.78
+  },
+  {
+    "title": "Confirmed Stolen Card Fraud",
+    "description": "Severe anomalous deviation in V17, V4, and V11 principal components.",
+    "raw_amount": 5120.0,
+    "raw_time": 7200,
+    "V1": -5.92,
+    "V2": 5.14,
+    "V3": -7.21,
+    "V4": 6.84,
+    "V10": -7.92,
+    "V12": -8.41,
+    "V14": -9.52,
+    "V17": -8.89
+  }
+]

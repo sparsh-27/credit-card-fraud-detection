@@ -1,0 +1,58 @@
+[
+  {
+    "method": "SMOTE + XGBoost",
+    "precision": 0.8654,
+    "recall": 0.9184,
+    "f1_score": 0.8911,
+    "roc_auc": 0.9691
+  },
+  {
+    "method": "SMOTETomek",
+    "precision": 0.852,
+    "recall": 0.9184,
+    "f1_score": 0.8839,
+    "roc_auc": 0.9695
+  },
+  {
+    "method": "SMOTEENN",
+    "precision": 0.841,
+    "recall": 0.9184,
+    "f1_score": 0.8779,
+    "roc_auc": 0.968
+  },
+  {
+    "method": "ADASYN",
+    "precision": 0.824,
+    "recall": 0.9082,
+    "f1_score": 0.864,
+    "roc_auc": 0.9654
+  },
+  {
+    "method": "Random Oversampling",
+    "precision": 0.795,
+    "recall": 0.898,
+    "f1_score": 0.8433,
+    "roc_auc": 0.962
+  },
+  {
+    "method": "Undersampling",
+    "precision": 0.652,
+    "recall": 0.9286,
+    "f1_score": 0.7658,
+    "roc_auc": 0.9542
+  },
+  {
+    "method": "TomekLinks",
+    "precision": 0.8611,
+    "recall": 0.6327,
+    "f1_score": 0.7294,
+    "roc_auc": 0.9215
+  },
+  {
+    "method": "NearMiss",
+    "precision": 0.421,
+    "recall": 0.949,
+    "f1_score": 0.583,
+    "roc_auc": 0.8123
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "feature": "V14",
+    "importance": 0.2845
+  },
+  {
+    "feature": "V12",
+    "importance": 0.1932
+  },
+  {
+    "feature": "V10",
+    "importance": 0.148
+  },
+  {
+    "feature": "V17",
+    "importance": 0.1215
+  },
+  {
+    "feature": "V4",
+    "importance": 0.089
+  },
+  {
+    "feature": "V11",
+    "importance": 0.054
+  },
+  {
+    "feature": "V7",
+    "importance": 0.031
+  },
+  {
+    "feature": "scaled_amount",
+    "importance": 0.021
+  },
+  {
+    "feature": "scaled_time",
+    "importance": 0.015
+  },
+  {
+    "feature": "V1",
+    "importance": 0.032
+  },
+  {
+    "feature": "V2",
+    "importance": 0.031
+  },
+  {
+    "feature": "V3",
+    "importance": 0.03
+  },
+  {
+    "feature": "V5",
+    "importance": 0.028
+  },
+  {
+    "feature": "V6",
+    "importance": 0.027
+  },
+  {
+    "feature": "V8",
+    "importance": 0.025
+  },
+  {
+    "feature": "V9",
+    "importance": 0.024
+  },
+  {
+    "feature": "V13",
+    "importance": 0.02
+  },
+  {
+    "feature": "V15",
+    "importance": 0.018
+  },
+  {
+    "feature": "V16",
+    "importance": 0.017
+  },
+  {
+    "feature": "V18",
+    "importance": 0.015
+  },
+  {
+    "feature": "V19",
+    "importance": 0.014
+  },
+  {
+    "feature": "V20",
+    "importance": 0.013
+  },
+  {
+    "feature": "V21",
+    "importance": 0.012
+  },
+  {
+    "feature": "V22",
+    "importance": 0.011
+  },
+  {
+    "feature": "V23",
+    "importance": 0.01
+  },
+  {
+    "feature": "V24",
+    "importance": 0.009
+  },
+  {
+    "feature": "V25",
+    "importance": 0.008
+  },
+  {
+    "feature": "V26",
+    "importance": 0.007
+  },
+  {
+    "feature": "V27",
+    "importance": 0.006
+  },
+  {
+    "feature": "V28",
+    "importance": 0.005
+  }
+]
