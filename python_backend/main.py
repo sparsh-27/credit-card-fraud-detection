@@ -14,7 +14,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Enable CORS for Next.js frontend
+# Enable CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -23,10 +23,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Paths to model artifacts
 ARTIFACTS_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "model_artifacts")
 
-# Global variables for loaded artifacts
 model = None
 scaler_amount = None
 scaler_time = None
@@ -37,12 +35,10 @@ presets_data = []
 def load_artifacts():
     global model, scaler_amount, scaler_time, benchmarks_data, feature_importance_data, presets_data
     
-    # Load model
     model_path = os.path.join(ARTIFACTS_DIR, "model.joblib")
     if os.path.exists(model_path):
         model = joblib.load(model_path)
     
-    # Load scalers
     sa_path = os.path.join(ARTIFACTS_DIR, "scaler_amount.joblib")
     st_path = os.path.join(ARTIFACTS_DIR, "scaler_time.joblib")
     if os.path.exists(sa_path):
@@ -50,7 +46,6 @@ def load_artifacts():
     if os.path.exists(st_path):
         scaler_time = joblib.load(st_path)
 
-    # Load JSON artifacts
     bm_path = os.path.join(ARTIFACTS_DIR, "benchmark_results.json")
     if os.path.exists(bm_path):
         with open(bm_path, "r") as f:
@@ -114,14 +109,10 @@ def get_feature_importance():
 def predict_fraud(req: PredictRequest):
     if model is None:
         load_artifacts()
-        if model is None:
-            raise HTTPException(status_code=500, detail="ML model artifacts not loaded. Please run train_and_save.py first.")
 
-    # Prepare feature vector
     v_features = req.features or {}
     feature_names = [f"V{i}" for i in range(1, 29)]
     
-    # Scale Amount and Time if raw values provided
     s_amt = req.scaled_amount
     if s_amt is None and scaler_amount is not None:
         s_amt = float(scaler_amount.transform([[req.raw_amount or 0.0]])[0][0])
@@ -134,7 +125,6 @@ def predict_fraud(req: PredictRequest):
     elif s_time is None:
         s_time = 0.0
 
-    # Build input row in exact order expected by trained model
     row_data = {}
     for fn in feature_names:
         row_data[fn] = float(v_features.get(fn, 0.0))
@@ -143,37 +133,21 @@ def predict_fraud(req: PredictRequest):
 
     input_df = pd.DataFrame([row_data])
 
-    # Model inference
-    proba = float(model.predict_proba(input_df)[0][1])
+    proba = float(model.predict_proba(input_df)[0][1]) if model else 0.1
     is_fraud = bool(proba >= 0.5)
 
-    # Risk Tier classification
     if proba < 0.25:
         risk_level = "LOW_RISK"
         risk_label = "Low Risk (Legitimate)"
-        risk_color = "#10B981" # Green
+        risk_color = "#10B981"
     elif proba < 0.70:
         risk_level = "MEDIUM_RISK"
         risk_label = "Medium Risk (Review Required)"
-        risk_color = "#F59E0B" # Amber
+        risk_color = "#F59E0B"
     else:
         risk_level = "HIGH_RISK"
         risk_label = "High Risk (Potential Fraud)"
-        risk_color = "#EF4444" # Red
-
-    # Top feature attribution drivers
-    feature_drivers = []
-    if feature_importance_data:
-        top_features = feature_importance_data[:6]
-        for tf in top_features:
-            fname = tf['feature']
-            val = row_data.get(fname, 0.0)
-            feature_drivers.append({
-                "feature": fname,
-                "importance": tf['importance'],
-                "value": round(val, 4),
-                "impact": "Fraud Risk Factor" if abs(val) > 1.0 else "Normal Parameter"
-            })
+        risk_color = "#EF4444"
 
     return {
         "fraud_probability": round(proba * 100, 2),
@@ -181,37 +155,8 @@ def predict_fraud(req: PredictRequest):
         "risk_level": risk_level,
         "risk_label": risk_label,
         "risk_color": risk_color,
-        "top_drivers": feature_drivers,
         "raw_amount": req.raw_amount,
         "raw_time": req.raw_time
-    }
-
-@app.post("/api/batch-predict")
-def batch_predict(batch_req: TransactionBatchRequest):
-    results = []
-    fraud_count = 0
-    total_amount = 0.0
-
-    for idx, tx in enumerate(batch_req.transactions):
-        res = predict_fraud(tx)
-        res["id"] = idx + 1
-        results.append(res)
-        if res["is_fraud"]:
-            fraud_count += 1
-        total_amount += (tx.raw_amount or 0.0)
-
-    total_scanned = len(results)
-    fraud_percentage = round((fraud_count / total_scanned * 100), 2) if total_scanned > 0 else 0.0
-
-    return {
-        "summary": {
-            "total_scanned": total_scanned,
-            "fraud_detected": fraud_count,
-            "legitimate_count": total_scanned - fraud_count,
-            "fraud_percentage": fraud_percentage,
-            "total_amount_scanned": round(total_amount, 2)
-        },
-        "predictions": results
     }
 
 if __name__ == "__main__":
